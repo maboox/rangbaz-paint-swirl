@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#ebe5dc">
+<meta name="color-scheme" content="only light">
+<title>رنگ‌باز · Rangbaz — بازی ترکیب رنگ</title>
+<meta name="description" content="رنگ واقعی بریز، هم بزن و دقیقاً رنگ هدف را بساز. سه رنگ تازه هر روز، تمرین آزاد و میدان چندنفره‌ی زنده بدون سرور. | A daily paint-mixing game with serverless live multiplayer.">
+<meta property="og:title" content="رنگ‌باز · Rangbaz">
+<meta property="og:description" content="بریز، هم بزن، دقیق بساز — Pour, swirl, match">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }</script>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <a class="logo" href="./"><i class="drop d1"></i><i class="drop d2"></i><i class="drop d3"></i><span data-t="title">رنگ‌باز</span></a>
+    <div class="top-tools">
+      <button id="onlineBtn" class="pill"><span class="dot"></span><b id="onlineCount">۱</b> <span data-t="online">آنلاین</span></button>
+      <button id="statsBtn" class="icon" data-ta="best"><svg viewBox="0 0 24 24"><path d="M5 20V10m7 10V4m7 16v-7"/></svg></button>
+      <button id="setBtn" class="icon" data-ta="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+      <button id="helpBtn" class="icon" data-ta="howTo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.9M12 17.2v.3"/></svg></button>
+      <button id="langBtn" class="pill lang" data-t="lang">English</button>
+    </div>
+  </header>
+
+  <nav class="modes">
+    <button class="mode on" data-mode="daily" data-t="daily">رنگ‌های امروز</button>
+    <button class="mode" data-mode="practice" data-t="practice">تمرین آزاد</button>
+    <button class="mode" data-mode="arena"><span class="live"></span><span data-t="arena">میدان زنده</span></button>
+    <button class="mode" data-mode="room" data-t="room">اتاق خصوصی</button>
+  </nav>
+
+  <section class="chip-wrap">
+    <div id="chip" class="chip">
+      <div class="chip-sw" id="chipSw"><div class="chip-yours" id="chipYours" hidden></div></div>
+      <div class="chip-info">
+        <p class="chip-sub" id="chipSub"></p>
+        <h1 class="chip-name" id="chipName"></h1>
+        <p class="chip-hex" id="chipHex"></p>
+      </div>
+      <div class="chip-dots" id="dots"></div>
+      <div id="timer" class="timer" hidden><svg viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="19"/><circle id="timerArc" class="arc" cx="22" cy="22" r="19"/></svg><b id="timerNum"></b></div>
+    </div>
+    <div id="rivals" class="rivals" hidden></div>
+  </section>
+
+  <main id="stage">
+    <canvas id="scene"></canvas>
+    <div id="toast" class="toast" hidden></div>
+    <div class="vol"><b id="volNum">۰</b> <span data-t="ml">میلی‌لیتر</span></div>
+  </main>
+
+  <section class="dock">
+    <p id="caption" class="caption"></p>
+    <div id="paints" class="paints"></div>
+    <div class="actions">
+      <button id="freshBtn" class="ghost sm" data-t="fresh">قوطی تازه</button>
+      <button id="undoBtn" class="ghost sm" data-t="undo">برگرد</button>
+      <button id="mixBtn" class="cta" disabled data-t="mix">هم بزن!</button>
+    </div>
+  </section>
+
+  <section id="sheet" class="sheet" hidden>
+    <div class="sheet-in">
+      <div class="cmp">
+        <div class="cmp-c"><div class="cmp-sw" id="cmpT"></div><small data-t="target">هدف</small><span id="cmpTn"></span></div>
+        <div class="cmp-score"><span id="verdict"></span><b id="scoreNum">۰</b><small id="deText"></small></div>
+        <div class="cmp-c"><div class="cmp-sw" id="cmpY"></div><small data-t="yours">رنگ تو</small><span id="cmpYn"></span></div>
+      </div>
+      <p id="hintLine" class="hint-line"></p>
+      <p id="recipeLine" class="recipe"></p>
+      <div id="sheetExtra"></div>
+      <div class="sheet-btns">
+        <button id="shareBtn" class="ghost" data-t="share">اشتراک‌گذاری</button>
+        <button id="nextBtn" class="cta" data-t="next">رنگ بعدی</button>
+      </div>
+    </div>
+  </section>
+  <dialog id="modal"><form method="dialog" class="modal-in"><div id="modalBody"></div><button class="cta" data-t="close">بستن</button></form></dialog>
+</div>
+<noscript>این بازی به جاوااسکریپت نیاز دارد. / This game needs JavaScript.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
