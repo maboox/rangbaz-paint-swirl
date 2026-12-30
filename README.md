@@ -6,6 +6,12 @@
 
 [▶️ بازی کن / Play](https://maboox.github.io/rangbaz-paint-swirl/)
 
+<p align="center">
+  <img src="docs/rangbaz-1.jpg" alt="rangbaz-1" width="250">
+  <img src="docs/rangbaz-2.jpg" alt="rangbaz-2" width="250">
+  <img src="docs/rangbaz-3.jpg" alt="rangbaz-3" width="250">
+</p>
+
 </div>
 
 ## فارسی
