@@ -34,7 +34,7 @@ const STR = {
     shareText: 'Rangbaz {d} — {s}/300', timeUp: "Time's up", perDrop: 'one drop = {v} ml',
   },
 };
-let lang = localStorage.getItem('rangbaz.lang') || 'fa';
+let lang = localStorage.getItem('rangbaz.lang') || 'en';
 export const getLang = () => lang;
 export function setLang(l) { lang = l; localStorage.setItem('rangbaz.lang', l); applyDir(); }
 export function applyDir() { document.documentElement.lang = lang; document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr'; }
